@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taylor vs. Fayol: Management Principles — Critical Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --taylor: #1a2e4a;
+    --fayol: #7a1a1a;
+    --taylor-light: #2d4a72;
+    --fayol-light: #a83232;
+    --taylor-pale: #e8f0f8;
+    --fayol-pale: #f8e8e8;
+    --gold: #c9a227;
+    --gold-light: #f0d68a;
+    --bg: #faf7f2;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --border: #ddd;
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--text);
+    color: var(--white);
+    padding: 48px 60px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 50%; bottom: 0;
+    background: var(--taylor);
+    z-index: 0;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; right: 0; bottom: 0;
+    background: var(--fayol);
+    z-index: 0;
+  }
+  .header-content { position: relative; z-index: 1; text-align: center; }
+  .header-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #1a1a1a;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+  .header h1 .taylor { color: #8ab4e8; }
+  .header h1 .vs { color: var(--gold); font-size: 38px; margin: 0 8px; }
+  .header h1 .fayol { color: #e89494; }
+  .header-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+  }
+  .divider-line {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 20px auto 0;
+  }
+
+  /* ── CONTENT GRID ── */
+  .content { padding: 40px 60px 48px; }
+
+  /* ── OVERVIEW CARDS ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-bottom: 32px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .overview-card {
+    padding: 28px 32px;
+  }
+  .ov-taylor { background: var(--taylor-pale); border-right: 1.5px solid var(--border); }
+  .ov-fayol { background: var(--fayol-pale); }
+  .ov-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .ov-taylor .ov-name { color: var(--taylor); }
+  .ov-fayol .ov-name { color: var(--fayol); }
+  .ov-years { font-size: 12px; color: var(--text-muted); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .ov-desc { font-size: 14px; line-height: 1.7; color: var(--text-muted); }
+  .ov-title-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+  .ov-taylor .ov-title-badge { background: var(--taylor); color: white; }
+  .ov-fayol .ov-title-badge { background: var(--fayol); color: white; }
+
+  /* ── SECTION HEADER ── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gold-light);
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 36px;
+    font-size: 13.5px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .compare-table thead tr { background: var(--text); color: white; }
+  .compare-table th { padding: 14px 18px; text-align: left; font-weight: 500; letter-spacing: 0.5px; }
+  .compare-table th.t-col { background: var(--taylor); }
+  .compare-table th.f-col { background: var(--fayol); }
+  .compare-table th.dim-col { background: #2a2a2a; width: 180px; }
+  .compare-table td { padding: 12px 18px; vertical-align: top; line-height: 1.6; }
+  .compare-table tr:nth-child(even) td { background: #f5f5f0; }
+  .compare-table tr:nth-child(even) td.t-cell { background: #edf3fa; }
+  .compare-table tr:nth-child(even) td.f-cell { background: #faeaea; }
+  .compare-table tr:nth-child(odd) td { background: white; }
+  .compare-table tr:nth-child(odd) td.t-cell { background: #f4f8fd; }
+  .compare-table tr:nth-child(odd) td.f-cell { background: #fdf4f4; }
+  .compare-table td.dim-col { font-weight: 600; font-size: 12px; letter-spacing: 0.3px; color: var(--text-muted); text-transform: uppercase; }
+  .compare-table tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+
+  /* ── TWO-COL SECTION ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 36px; }
+
+  /* ── CRITIQUE CARDS ── */
+  .critique-section { margin-bottom: 36px; }
+  .critique-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .critique-card {
+    border-radius: 10px;
+    padding: 22px 24px;
+    border: 1.5px solid;
+    position: relative;
+  }
+  .critique-card.weakness { border-color: #e8c0c0; background: #fdf7f7; }
+  .critique-card.strength { border-color: #b8d4c0; background: #f5fbf7; }
+  .critique-card.neutral { border-color: var(--border); background: white; }
+  .critique-card-icon {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .critique-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .critique-card p { font-size: 13px; line-height: 1.65; color: var(--text-muted); }
+  .tagger {
+    position: absolute;
+    top: 14px; right: 16px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+  .tag-t { background: var(--taylor-pale); color: var(--taylor); border: 1px solid #bdd0e8; }
+  .tag-f { background: var(--fayol-pale); color: var(--fayol); border: 1px solid #e0b8b8; }
+  .tag-both { background: #f5f0e8; color: #7a5e20; border: 1px solid #e0d0a0; }
+
+  /* ── SYNTHESIS ── */
+  .synthesis-box {
+    background: linear-gradient(135deg, var(--taylor-pale), var(--fayol-pale));
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .synthesis-box::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 140px;
+    color: var(--gold);
+    opacity: 0.15;
+    position: absolute;
+    top: -20px; left: 16px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .synthesis-box p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text);
+    position: relative;
+    z-index: 1;
+  }
+  .synthesis-box strong { color: var(--taylor); }
+  .synthesis-box em { color: var(--fayol); font-style: normal; font-weight: 500; }
+
+  /* ── VERDICT ── */
+  .verdict-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 36px; }
+  .verdict-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .verdict-card .verdict-icon { font-size: 28px; margin-bottom: 8px; }
+  .verdict-card h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .verdict-card p { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+  .verdict-card.gold-card { border-color: var(--gold); background: #fffbef; }
+
+  /* ── RELEVANCE STRIP ── */
+  .relevance-strip {
+    background: var(--text);
+    color: white;
+    border-radius: 10px;
+    padding: 24px 32px;
+    margin-bottom: 36px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .relevance-strip .big-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .relevance-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
+  .relevance-item { display: flex; gap: 10px; align-items: flex-start; }
+  .relevance-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+  .relevance-item p { font-size: 13px; line-height: 1.55; color: rgba(255,255,255,0.8); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.5);
+    padding: 18px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  .footer strong { color: var(--gold); }
+
+  /* ── PRINT ── */
+  @media print {
+    body { width: 100%; }
+    .header h1 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-content">
+    <div class="header-badge">Critical Review · Management Theory</div>
+    <h1>
+      <span class="taylor">F.W. Taylor</span>
+      <span class="vs">vs</span>
+      <span class="fayol">Henri Fayol</span>
+    </h1>
+    <p class="header-sub">Scientific Management vs. Administrative Management — A Comparative Critical Analysis</p>
+    <div class="divider-line"></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+  <!-- OVERVIEW -->
+  <div class="overview-grid">
+    <div class="overview-card ov-taylor">
+      <div class="ov-title-badge">Scientific Management</div>
+      <div class="ov-name">Frederick Winslow Taylor</div>
+      <div class="ov-years">1856–1915 · The Principles of Scientific Management (1911)</div>
+      <p class="ov-desc">Taylor, an American mechanical engineer, proposed that work processes should be scientifically studied and optimised. He believed productivity could be maximised through time-and-motion studies, standardisation of tasks, and piece-rate pay systems — managing from the <em>shop floor</em> upward.</p>
+    </div>
+    <div class="overview-card ov-fayol">
+      <div class="ov-title-badge">Administrative Management</div>
+      <div class="ov-name">Henri Fayol</div>
+      <div class="ov-years">1841–1925 · General and Industrial Management (1916)</div>
+      <p class="ov-desc">Fayol, a French mining executive, developed a top-down theory of management applicable across all organisations. He proposed 14 universal principles and defined management as five functions — Planning, Organising, Commanding, Coordinating, and Controlling — managing from the <em>boardroom</em> downward.</p>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="section-label">Core Comparison</div>
+  <div class="section-title">Head-to-Head Analysis</div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th class="dim-col">Dimension</th>
+        <th class="t-col">Taylor — Scientific Management</th>
+        <th class="f-col">Fayol — Administrative Management</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="dim-col">Focus Level</td>
+        <td class="t-cell">Operational / shop-floor level; individual worker tasks</td>
+        <td class="f-cell">Organisational / executive level; managerial functions</td>
+      </tr>
+      <tr>
+        <td class="dim-col">Primary Goal</td>
+        <td class="t-cell">Maximise worker efficiency and eliminate waste through standardisation</td>
+        <td class="f-cell">Create a rational, orderly structure for the whole organisation</td>
+      </tr>
+      <tr>
+        <td class="dim-col">View of Workers</td>
+        <td class="t-cell">Instrumentally — workers are economic units motivated only by wages</td>
+        <td class="f-cell">More humanistic — recognised morale, esprit de corps, and equity</td>
+      </tr>
+      <tr>
+        <td class="dim-col">Principles Count</td>
+        <td class="t-cell">4 core principles (science, harmony, cooperation, mental revolution)</td>
+        <td class="f-cell">14 universal principles (division of work, authority, discipline, etc.)</td>
+      </tr>
+      <tr>
+        <td class="dim-col">Basis</td>
+        <td class="t-cell">Empirical — grounded in time-motion experiments at Bethlehem Steel</td>
+        <td class="f-cell">Experiential — derived from 30+ years as a practising executive</td>
+      </tr>
+      <tr>
+        <td class="dim-col">Applicability</td>
+        <td class="t-cell">Primarily manufacturing & repetitive-task industries</td>
+        <td class="f-cell">Universal — applicable to business, government, military, education</td>
+      </tr>
+      <tr>
+        <td class="dim-col">Authority</td>
+        <td class="t-cell">Functional authority — specialised managers for each function</td>
+        <td class="f-cell">Unity of command — one worker, one superior</td>
+      </tr>
+      <tr>
+        <td class="dim-col">Communication</td>
+        <td class="t-cell">Bottom-up from workers; driven by observation and data</td>
+        <td class="f-cell">Top-down through scalar chain; "Gang Plank" for lateral communication</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- CRITICAL REVIEW — LIMITATIONS -->
+  <div class="section-label">Critical Review</div>
+  <div class="section-title">Strengths, Weaknesses & Controversies</div>
+
+  <div class="critique-grid" style="margin-bottom: 16px;">
+
+    <div class="critique-card weakness">
+      <span class="tagger tag-t">Taylor</span>
+      <div class="critique-card-icon">⚠</div>
+      <h4>Dehumanisation of Labour</h4>
+      <p>Taylor's "economic man" assumption reduces workers to machines optimised for output. It systematically ignored social needs, creativity, and intrinsic motivation — criticised heavily by the Human Relations School (Elton Mayo, Maslow). Workers at Watertown Arsenal went on strike against Taylorist methods in 1911.</p>
+    </div>
+
+    <div class="critique-card weakness">
+      <span class="tagger tag-f">Fayol</span>
+      <div class="critique-card-icon">⚠</div>
+      <h4>Overly Rigid & Bureaucratic</h4>
+      <p>Fayol's principles (especially unity of command and scalar chain) create rigid hierarchies ill-suited to agile, networked, or knowledge-based organisations. In a VUCA world, strict scalar chains slow decision-making and stifle innovation — the antithesis of modern flat structures.</p>
+    </div>
+
+    <div class="critique-card weakness">
+      <span class="tagger tag-t">Taylor</span>
+      <div class="critique-card-icon">⚠</div>
+      <h4>Conflict of Interest in Research</h4>
+      <p>Taylor's studies had methodological flaws — small samples, selective reporting, and a financial stake in outcomes (consultancy fees). The "Schmidt" pig-iron study, his most cited experiment, has been widely questioned for data manipulation and coercion.</p>
+    </div>
+
+    <div class="critique-card weakness">
+      <span class="tagger tag-f">Fayol</span>
+      <div class="critique-card-icon">⚠</div>
+      <h4>Prescriptive Without Empirical Basis</h4>
+      <p>Fayol derived principles from personal experience in mining — a single industry, single cultural context. His claim that principles are "universal" is epistemologically weak. There is no cross-industry empirical validation, making it closer to normative prescription than scientific theory.</p>
+    </div>
+
+    <div class="critique-card strength">
+      <span class="tagger tag-t">Taylor</span>
+      <div class="critique-card-icon">✓</div>
+      <h4>Pioneer of Evidence-Based Management</h4>
+      <p>Despite flaws, Taylor's insistence on data, measurement, and standardisation was revolutionary. His legacy lives on in lean manufacturing, Six Sigma, and modern operations management — the idea that work processes can and should be scientifically studied remains foundational.</p>
+    </div>
+
+    <div class="critique-card strength">
+      <span class="tagger tag-f">Fayol</span>
+      <div class="critique-card-icon">✓</div>
+      <h4>Enduring Conceptual Framework</h4>
+      <p>Fayol's five functions of management (POCCC) directly shaped modern management education and MBA curricula worldwide. His principle of "unity of direction" and "subordination of individual interest" remain analytically relevant, especially in governance and public sector management.</p>
+    </div>
+
+    <div class="critique-card neutral">
+      <span class="tagger tag-both">Both</span>
+      <div class="critique-card-icon">≈</div>
+      <h4>Culturally and Contextually Bound</h4>
+      <p>Both theories emerged from early 20th-century Western industrial capitalism. Neither adequately addresses cultural diversity, gender in management, informal organisations, or the post-industrial knowledge economy. Their applicability to service, creative, or gig-economy sectors is severely limited.</p>
+    </div>
+
+    <div class="critique-card neutral">
+      <span class="tagger tag-both">Both</span>
+      <div class="critique-card-icon">≈</div>
+      <h4>Complementary, Not Competing</h4>
+      <p>Modern management scholars (e.g., Mintzberg) argue that Taylor and Fayol are not truly rivals — Taylor addresses the "how" of task execution while Fayol addresses the "what" of managerial roles. Integrated together, they offer a more complete, though still incomplete, picture of management.</p>
+    </div>
+
+  </div>
+
+  <!-- SYNTHESIS -->
+  <div class="synthesis-box">
+    <p>
+      A critical synthesis reveals that both theorists were <strong>products of their industrial era</strong>, sharing an assumption that organisations are rational, mechanistic systems. Taylor's reductionism stripped work of its human complexity; <em>Fayol's universalism overstated the predictability of management.</em> Yet, their contributions were genuinely transformative: they moved management from craft intuition to a field worthy of systematic study. The real critique is not of their answers, but of the questions they failed to ask — about power, culture, wellbeing, and the inherent unpredictability of human organisations.
+    </p>
+  </div>
+
+  <!-- VERDICT -->
+  <div class="section-label">Verdict</div>
+  <div class="section-title">Who Holds Up Better Today?</div>
+
+  <div class="verdict-grid">
+    <div class="verdict-card">
+      <div class="verdict-icon">🔬</div>
+      <h4>Taylor: Operationally Relevant</h4>
+      <p>Still influential in manufacturing, logistics, and process design. Lean, Kaizen, and time-motion analytics are Taylorist in spirit. However, inapplicable to creative or knowledge work without serious modification.</p>
+    </div>
+    <div class="verdict-card gold-card">
+      <div class="verdict-icon">⚖</div>
+      <h4>Fayol: Broader Legacy</h4>
+      <p>Fayol's conceptual framework has greater durability across contexts. His functions of management remain a teaching staple precisely because they describe what managers do, not just how workers perform. More adaptable to non-industrial settings.</p>
+    </div>
+    <div class="verdict-card">
+      <div class="verdict-icon">🌐</div>
+      <h4>Modern Verdict: Both Are Incomplete</h4>
+      <p>Neither alone is sufficient. Contemporary management requires behavioural (McGregor, Herzberg), systemic (Senge), and strategic (Porter) thinking layered atop these classical foundations — not as replacements, but as essential additions.</p>
+    </div>
+  </div>
+
+  <!-- CONTEMPORARY RELEVANCE -->
+  <div class="relevance-strip">
+    <div class="big-label">Relevance Today</div>
+    <div class="relevance-list">
+      <div class="relevance-item">
+        <div class="relevance-dot"></div>
+        <p><strong style="color:white">Lean & Six Sigma</strong> — Direct descendants of Taylorist time-motion optimisation, widely used in manufacturing and healthcare.</p>
+      </div>
+      <div class="relevance-item">
+        <div class="relevance-dot"></div>
+        <p><strong style="color:white">MBA Curricula globally</strong> — Fayol's five functions of management remain the structural backbone of management education worldwide.</p>
+      </div>
+      <div class="relevance-item">
+        <div class="relevance-dot"></div>
+        <p><strong style="color:white">People Analytics</strong> — Taylor's data-driven approach resurfaces in modern HR analytics and performance management platforms.</p>
+      </div>
+      <div class="relevance-item">
+        <div class="relevance-dot"></div>
+        <p><strong style="color:white">Corporate Governance</strong> — Fayol's unity of command and authority principles inform board structures, reporting lines, and accountability frameworks.</p>
+      </div>
+      <div class="relevance-item">
+        <div class="relevance-dot"></div>
+        <p><strong style="color:white">Agile vs. Hierarchy Debate</strong> — The Taylor vs. Fayol tension mirrors today's debate between flat, agile structures and traditional hierarchical management.</p>
+      </div>
+      <div class="relevance-item">
+        <div class="relevance-dot"></div>
+        <p><strong style="color:white">Employee Wellbeing</strong> — Taylor's dehumanisation critique drives modern emphasis on psychological safety, autonomy, and purpose-driven work.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <span><strong>Key Sources:</strong> Taylor, F.W. (1911). Principles of Scientific Management · Fayol, H. (1916). General and Industrial Management · Mintzberg, H. (1973). The Nature of Managerial Work</span>
+  <span>Critical Review · Management Theory · Poster Presentation</span>
+</div>
+
+</body>
+</html>
